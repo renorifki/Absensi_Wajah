@@ -1,0 +1,15 @@
+# Rahasia
+.env
+
+# Cadangan database berisi data asli (hanya database/schema.sql yang boleh di-upload)
+*.backup
+*.dump
+*.tar
+database/*.sql
+!database/schema.sql
+
+# File sistem dan editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
