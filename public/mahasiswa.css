@@ -1,0 +1,1289 @@
+:root {
+  color-scheme: dark;
+  --bg: #111113;
+  --kartu: #19191b;
+  --kartu-2: #202023;
+  --garis: #2a2a2e;
+  --garis-lembut: #222226;
+  --garis-kuat: #3a3a40;
+  --teks: #f4f4f5;
+  --redup: #a1a1aa;
+  --samar: #71717a;
+  --aksen: #2563eb;
+  --aksen-hover: #1d4ed8;
+  --aktif: #27272a;
+  --hover: #1f1f22;
+  --avatar: #3a3d46;
+  --tautan: #8ab4ff;
+  --ok: #4ade80;
+  --ok-bg: rgba(34, 197, 94, 0.13);
+  --ok-garis: rgba(34, 197, 94, 0.35);
+  --warn: #fbbf24;
+  --warn-bg: rgba(245, 158, 11, 0.13);
+  --warn-garis: rgba(245, 158, 11, 0.35);
+  --bad: #fca5a5;
+  --bad-bg: rgba(220, 38, 38, 0.14);
+  --bad-garis: rgba(220, 38, 38, 0.4);
+  --info: #93c5fd;
+  --info-bg: rgba(59, 130, 246, 0.14);
+  --info-garis: rgba(59, 130, 246, 0.35);
+  --bayang: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-tema="terang"] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --kartu: #ffffff;
+  --kartu-2: #f4f4f5;
+  --garis: #e4e4e7;
+  --garis-lembut: #ececef;
+  --garis-kuat: #d4d4d8;
+  --teks: #18181b;
+  --redup: #52525b;
+  --samar: #71717a;
+  --aksen: #2563eb;
+  --aksen-hover: #1d4ed8;
+  --aktif: #ebedf0;
+  --hover: #f1f2f4;
+  --avatar: #e4e4e7;
+  --tautan: #1d4ed8;
+  --ok: #15803d;
+  --ok-bg: rgba(22, 163, 74, 0.11);
+  --ok-garis: rgba(22, 163, 74, 0.35);
+  --warn: #b45309;
+  --warn-bg: rgba(217, 119, 6, 0.11);
+  --warn-garis: rgba(217, 119, 6, 0.35);
+  --bad: #b91c1c;
+  --bad-bg: rgba(220, 38, 38, 0.09);
+  --bad-garis: rgba(220, 38, 38, 0.3);
+  --info: #1d4ed8;
+  --info-bg: rgba(37, 99, 235, 0.09);
+  --info-garis: rgba(37, 99, 235, 0.3);
+  --bayang: 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema="gelap"]):not([data-tema="terang"]) {
+    color-scheme: light;
+    --bg: #f5f6f8;
+    --kartu: #ffffff;
+    --kartu-2: #f4f4f5;
+    --garis: #e4e4e7;
+    --garis-lembut: #ececef;
+    --garis-kuat: #d4d4d8;
+    --teks: #18181b;
+    --redup: #52525b;
+    --samar: #71717a;
+    --aksen: #2563eb;
+    --aksen-hover: #1d4ed8;
+    --aktif: #ebedf0;
+    --hover: #f1f2f4;
+    --avatar: #e4e4e7;
+    --tautan: #1d4ed8;
+    --ok: #15803d;
+    --ok-bg: rgba(22, 163, 74, 0.11);
+    --ok-garis: rgba(22, 163, 74, 0.35);
+    --warn: #b45309;
+    --warn-bg: rgba(217, 119, 6, 0.11);
+    --warn-garis: rgba(217, 119, 6, 0.35);
+    --bad: #b91c1c;
+    --bad-bg: rgba(220, 38, 38, 0.09);
+    --bad-garis: rgba(220, 38, 38, 0.3);
+    --info: #1d4ed8;
+    --info-bg: rgba(37, 99, 235, 0.09);
+    --info-garis: rgba(37, 99, 235, 0.3);
+    --bayang: 0 18px 40px rgba(0, 0, 0, 0.14);
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.dx {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--teks);
+  font:
+    16px/1.5 "Segoe UI",
+    system-ui,
+    -apple-system,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body.dx *,
+body.dx *::before,
+body.dx *::after {
+  box-sizing: border-box;
+}
+
+body.dx svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.dx a {
+  color: var(--tautan);
+}
+body.dx button {
+  font: inherit;
+}
+
+body.dx .dx-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+body.dx .dx-side {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex: 0 0 300px;
+  width: 300px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px 20px;
+  background: var(--bg);
+  border-right: 1px solid var(--garis);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition:
+    width 0.2s ease,
+    flex-basis 0.2s ease;
+}
+
+body.dx .dx-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.dx .dx-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 6px 18px;
+}
+
+body.dx .dx-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  background: var(--aksen);
+  color: #fff;
+}
+body.dx .dx-logo svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.9;
+}
+
+body.dx .dx-brand {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+body.dx .dx-brand small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--redup);
+}
+
+body.dx .dx-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--redup);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+body.dx .dx-toggle:hover {
+  background: var(--hover);
+  color: var(--teks);
+}
+body.dx .dx-toggle:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 1px;
+}
+
+body.dx .dx-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.dx .dx-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  color: var(--teks);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+body.dx a.dx-item:hover {
+  background: var(--hover);
+}
+body.dx .dx-item.active {
+  background: var(--aktif);
+}
+body.dx .dx-item:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: -2px;
+}
+
+body.dx .dx-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body.dx .dx-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--aksen);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.dx .dx-sep {
+  height: 1px;
+  margin: 12px 6px;
+  background: var(--garis);
+}
+
+body.dx .dx-group {
+  padding: 10px 16px;
+  color: var(--redup);
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+}
+body.dx .dx-group.dx-group-aktif {
+  cursor: pointer;
+}
+body.dx .dx-group.dx-group-aktif:hover {
+  color: var(--teks);
+}
+body.dx .dx-group.dx-group-aktif::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+body.dx .dx-group[aria-expanded="false"]::after {
+  transform: rotate(-45deg);
+}
+
+body.dx .dx-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 0 28px;
+  padding-left: 8px;
+  border-left: 1px solid var(--garis);
+}
+body.dx .dx-subs[hidden] {
+  display: none;
+}
+body.dx .dx-sub {
+  padding: 9px 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--teks);
+}
+
+@media (min-width: 901px) {
+  html[data-sisi="ciut"] body.dx .dx-side {
+    flex-basis: 88px;
+    width: 88px;
+    padding-inline: 12px;
+  }
+  html[data-sisi="ciut"] body.dx .dx-head {
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 16px;
+  }
+  html[data-sisi="ciut"] body.dx .dx-brand,
+  html[data-sisi="ciut"] body.dx .dx-label,
+  html[data-sisi="ciut"] body.dx .dx-subs,
+  html[data-sisi="ciut"] body.dx .dx-group::after {
+    display: none;
+  }
+  html[data-sisi="ciut"] body.dx .dx-item {
+    justify-content: center;
+    padding: 13px 0;
+  }
+  html[data-sisi="ciut"] body.dx .dx-sep {
+    margin: 10px 4px;
+  }
+  html[data-sisi="ciut"] body.dx .dx-badge {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    min-width: 10px;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    font-size: 0;
+  }
+}
+
+.dx-tip {
+  position: fixed;
+  z-index: 100;
+  padding: 7px 11px;
+  border: 1px solid #3f3f46;
+  border-radius: 9px;
+  background: #18181b;
+  color: #fafafa;
+  font:
+    500 13px/1.2 "Segoe UI",
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.1s;
+}
+.dx-tip.tampil {
+  opacity: 1;
+}
+
+body.dx .dx-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  height: 86px;
+  margin: 0;
+  padding: 0 28px;
+  background: var(--bg);
+  border: 0;
+  border-bottom: 1px solid var(--garis);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.dx .dx-burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--teks);
+  cursor: pointer;
+}
+body.dx .dx-burger:hover {
+  background: var(--hover);
+}
+body.dx .dx-burger:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 1px;
+}
+
+body.dx .dx-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--avatar);
+  color: var(--teks);
+  font-size: 18px;
+  font-weight: 700;
+  transition: box-shadow 0.15s;
+}
+
+body.dx .dx-akun {
+  position: relative;
+}
+body.dx .dx-akun > summary {
+  display: block;
+  list-style: none;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+}
+body.dx .dx-akun > summary::-webkit-details-marker {
+  display: none;
+}
+body.dx .dx-akun > summary:hover .dx-avatar {
+  box-shadow: 0 0 0 2px var(--garis-kuat);
+}
+body.dx .dx-akun[open] > summary .dx-avatar,
+body.dx .dx-akun > summary:focus-visible .dx-avatar {
+  box-shadow: 0 0 0 2px var(--aksen);
+}
+
+body.dx .dx-drop {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(324px, calc(100vw - 24px));
+  overflow: hidden;
+  border: 1px solid var(--garis);
+  border-radius: 20px;
+  background: var(--kartu);
+  box-shadow: var(--bayang);
+  animation: dx-turun 0.14s ease;
+}
+body.dx .dx-drop-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+}
+body.dx .dx-drop-head .dx-avatar {
+  width: 52px;
+  height: 52px;
+}
+body.dx .dx-drop-head b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
+}
+body.dx .dx-drop-head small {
+  color: var(--redup);
+  font-size: 14px;
+}
+
+body.dx .dx-drop-bagian {
+  padding: 8px;
+  border-top: 1px solid var(--garis);
+}
+
+body.dx .dx-drop-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--teks);
+  font-size: 16px;
+  text-decoration: none;
+}
+body.dx .dx-drop-item:hover {
+  background: var(--hover);
+}
+body.dx .dx-drop-item:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: -2px;
+}
+
+body.dx .dx-tema {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--kartu-2);
+}
+body.dx .dx-tema button {
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--redup);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+body.dx .dx-tema button:hover {
+  color: var(--teks);
+}
+body.dx .dx-tema button[aria-pressed="true"] {
+  background: var(--aktif);
+  color: var(--teks);
+}
+body.dx .dx-tema button:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 1px;
+}
+body.dx .dx-tema svg {
+  width: 20px;
+  height: 20px;
+}
+
+body.dx .dx-main {
+  width: 100%;
+  max-width: 1252px;
+  margin: 0 auto;
+  padding: 44px 32px 72px;
+}
+
+body.dx .dx-main h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--teks);
+}
+body.dx .dx-main .sub {
+  margin: 6px 0 26px;
+  font-size: 16px;
+  color: var(--redup);
+}
+body.dx .dx-main .sub b {
+  color: var(--teks);
+}
+
+body.dx .panel {
+  margin: 0 0 20px;
+  padding: 26px 28px;
+  border: 1px solid var(--garis);
+  border-radius: 24px;
+  background: var(--kartu);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body.dx .panel h2 {
+  margin: 0 0 18px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--teks);
+}
+body.dx .panel p {
+  margin: 0 0 12px;
+}
+body.dx .panel p:last-child {
+  margin-bottom: 0;
+}
+
+body.dx .empty {
+  margin: 0;
+  color: var(--redup);
+}
+
+body.dx .msg {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--info-garis);
+  border-radius: 14px;
+  background: var(--info-bg);
+  color: var(--info);
+  font-size: 15px;
+  line-height: 1.55;
+}
+body.dx .msg.ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-garis);
+  color: var(--ok);
+}
+body.dx .msg.err {
+  background: var(--bad-bg);
+  border-color: var(--bad-garis);
+  color: var(--bad);
+}
+body.dx .msg.warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-garis);
+  color: var(--warn);
+}
+body.dx .msg a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+body.dx .panel .msg:last-child {
+  margin-bottom: 0;
+}
+
+body.dx .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+body.dx .stat {
+  padding: 18px 20px;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  background: var(--kartu-2);
+  color: var(--redup);
+  font-size: 14px;
+}
+body.dx .stat b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--teks);
+  font-variant-numeric: tabular-nums;
+}
+body.dx .stat:nth-child(1) {
+  box-shadow: inset 3px 0 0 var(--ok);
+}
+body.dx .stat:nth-child(2),
+body.dx .stat:nth-child(3) {
+  box-shadow: inset 3px 0 0 var(--warn);
+}
+body.dx .stat:nth-child(4) {
+  box-shadow: inset 3px 0 0 var(--bad);
+}
+
+body.dx .info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 32px;
+  margin: 0 0 18px;
+}
+body.dx .info dt {
+  color: var(--redup);
+}
+body.dx .info dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+body.dx .wrap-x {
+  overflow-x: auto;
+}
+body.dx .tbl {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  background: transparent;
+}
+body.dx .tbl th {
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--garis);
+  background: transparent;
+  color: var(--redup);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+body.dx .tbl td {
+  padding: 15px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--garis-lembut);
+  background: transparent;
+  color: var(--teks);
+  vertical-align: top;
+}
+body.dx .tbl tr:last-child td {
+  border-bottom: 0;
+}
+body.dx .tbl tr:hover td {
+  background: var(--hover);
+}
+
+body.dx .bdg {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border: 1px solid var(--info-garis);
+  border-radius: 999px;
+  background: var(--info-bg);
+  color: var(--info);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+body.dx .bdg-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-garis);
+  color: var(--ok);
+}
+body.dx .bdg-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-garis);
+  color: var(--warn);
+}
+body.dx .bdg-bad {
+  background: var(--bad-bg);
+  border-color: var(--bad-garis);
+  color: var(--bad);
+}
+
+body.dx .fx-form {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+}
+body.dx .fx-form label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--redup);
+}
+body.dx .fx-form select,
+body.dx .fx-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--kartu-2);
+  color: var(--teks);
+  font: inherit;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+body.dx .fx-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+body.dx .fx-form select:hover,
+body.dx .fx-form textarea:hover {
+  border-color: var(--garis-kuat);
+}
+body.dx .fx-form select:focus,
+body.dx .fx-form textarea:focus {
+  outline: none;
+  border-color: var(--aksen);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+body.dx .fx-form ::placeholder {
+  color: var(--samar);
+}
+body.dx .fx-form option {
+  background: var(--kartu);
+  color: var(--teks);
+}
+body.dx .fx-hitung {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--samar);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+body.dx .fx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--aksen);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+body.dx .fx-btn:hover {
+  background: var(--aksen-hover);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+body.dx .fx-btn:focus-visible {
+  outline: 2px solid #93b4ff;
+  outline-offset: 3px;
+}
+body.dx .fx-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  box-shadow: none;
+}
+
+@keyframes dx-turun {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dx-scrim {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  html[data-menu="buka"] {
+    overflow: hidden;
+  }
+
+  body.dx .dx-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    flex: none;
+    width: min(300px, 86vw);
+    height: auto;
+    visibility: hidden;
+    transform: translateX(-100%);
+    box-shadow: var(--bayang);
+    transition:
+      transform 0.22s ease,
+      visibility 0s linear 0.22s;
+  }
+  html[data-menu="buka"] body.dx .dx-side {
+    visibility: visible;
+    transform: none;
+    transition:
+      transform 0.22s ease,
+      visibility 0s;
+  }
+
+  .dx-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  html[data-menu="buka"] .dx-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.dx .dx-burger {
+    display: grid;
+  }
+  body.dx .dx-top {
+    height: 72px;
+    padding: 0 16px;
+  }
+  body.dx .dx-avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 16px;
+  }
+  body.dx .dx-main {
+    padding: 28px 16px 56px;
+  }
+  body.dx .dx-main h1 {
+    font-size: 27px;
+  }
+  body.dx .panel {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+  body.dx .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  body.dx .info {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  body.dx .info dd {
+    margin-bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dx .dx-side,
+  body.dx .dx-drop,
+  .dx-scrim {
+    animation: none;
+    transition: none;
+  }
+  body.dx .dx-item,
+  body.dx .fx-btn,
+  body.dx .dx-avatar {
+    transition: none;
+  }
+}
+
+
+html:has(> body:not(.dx)) {
+  background: var(--bg);
+}
+body:not(.dx) {
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: none;
+  color: var(--teks);
+  -webkit-font-smoothing: antialiased;
+}
+body:not(.dx) a {
+  color: var(--tautan);
+}
+
+body:not(.dx) > header {
+  background: var(--bg);
+  color: var(--teks);
+  border-bottom: 1px solid var(--garis);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body:not(.dx) > header .logo {
+  color: var(--teks);
+  font-weight: 700;
+}
+body:not(.dx) > header .nav-links a {
+  color: var(--redup);
+  text-decoration: none;
+  border-radius: 10px;
+}
+body:not(.dx) > header .nav-links a:hover {
+  color: var(--teks);
+  background: var(--hover);
+}
+
+main.page {
+  color: var(--teks);
+}
+main.page h1 {
+  color: var(--teks);
+}
+main.page .sub {
+  color: var(--redup);
+}
+
+main.page .steps li {
+  color: var(--samar);
+  background: var(--kartu-2);
+  border: 1px solid var(--garis);
+}
+main.page .steps li.on {
+  color: var(--info);
+  background: var(--info-bg);
+  border-color: var(--info-garis);
+}
+main.page .steps li.done {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-color: var(--ok-garis);
+}
+main.page .steps li::before {
+  background: var(--garis);
+  color: var(--teks);
+  border-color: var(--garis-kuat);
+}
+main.page .steps li.on::before {
+  background: var(--aksen);
+  color: #fff;
+  border-color: var(--aksen);
+}
+main.page .steps li.done::before {
+  background: var(--ok);
+  color: #0b1f12;
+  border-color: var(--ok);
+}
+
+main.page .panel {
+  background: var(--kartu);
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 24px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+main.page .panel h2 {
+  color: var(--teks);
+}
+main.page .panel p {
+  color: var(--redup);
+}
+
+main.page .chip {
+  background: var(--info-bg);
+  color: var(--info);
+  border: 1px solid var(--info-garis);
+}
+
+main.page .msg {
+  background: var(--info-bg);
+  color: var(--info);
+  border: 1px solid var(--info-garis);
+}
+main.page .msg.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-garis);
+}
+main.page .msg.err {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad-garis);
+}
+main.page .msg.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-garis);
+}
+
+main.page #instruksi,
+main.page .instruksi {
+  background: var(--kartu-2);
+  color: var(--redup);
+  border: 1px solid var(--garis);
+}
+main.page #instruksi[data-nada="ok"],
+main.page .instruksi[data-nada="ok"] {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-garis);
+}
+main.page #instruksi[data-nada="warn"],
+main.page .instruksi[data-nada="warn"] {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-garis);
+}
+main.page #instruksi[data-nada="err"],
+main.page .instruksi[data-nada="err"] {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad-garis);
+}
+
+main.page .panel label {
+  color: var(--redup);
+}
+main.page .panel label:hover {
+  background: var(--hover);
+  color: var(--teks);
+}
+main.page .panel label.on,
+main.page .panel label.active,
+main.page .panel label.aktif,
+main.page .panel label.cur {
+  background: var(--info-bg);
+  color: var(--teks);
+}
+main.page .panel label:has(input:checked) {
+  background: var(--info-bg);
+  color: var(--teks);
+}
+main.page .panel input[type="radio"],
+main.page .panel input[type="checkbox"] {
+  accent-color: var(--aksen);
+}
+
+main.page .button {
+  background: var(--aksen);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+main.page .button:hover {
+  background: var(--aksen-hover);
+  color: #fff;
+}
+main.page .button.ghost {
+  background: transparent;
+  color: var(--teks);
+  border-color: var(--garis-kuat);
+}
+main.page .button.ghost:hover {
+  background: var(--hover);
+  color: var(--teks);
+}
+
+main.page .panel button:not(.button):not(.fx-btn) {
+  background: transparent;
+  color: var(--teks);
+  border: 1px solid var(--garis-kuat);
+  box-shadow: none;
+}
+main.page .panel button:not(.button):not(.fx-btn):hover:not(:disabled) {
+  background: var(--hover);
+}
+main.page .panel button:disabled {
+  opacity: 0.55;
+}
+
+main.page .result .tick {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid var(--ok-garis);
+}
+main.page .info dt {
+  color: var(--redup);
+}
+main.page .info dd {
+  color: var(--teks);
+  font-weight: 600;
+}
+
+
+body.dx .panel:has(#instruksi) :where(div, section, article, form, fieldset, header, footer, figure, ul, ol, li, label):not(:has(> video, > canvas)) {
+  background-color: transparent;
+  box-shadow: none;
+  border-color: var(--garis);
+}
+
+body.dx .panel:has(#instruksi) :where(div, section, article, form, fieldset, header, footer, figure, ul, ol, li, label, span, p, strong, b, em, h1, h2, h3, h4, legend) {
+  color: var(--teks);
+}
+body.dx .panel:has(#instruksi) :where(small, .sub, .hint, .muted) {
+  color: var(--redup);
+}
+
+body.dx .panel:has(#instruksi) :is(label, li, [class*="pose"], [class*="opsi"], [class*="option"]):is(.on, .active, .aktif, .cur, .current, .sel, .selected, [aria-current], [aria-selected="true"]) {
+  background-color: var(--info-bg);
+}
+body.dx .panel:has(#instruksi) :is(label, li):has(input:checked) {
+  background-color: var(--info-bg);
+}
+body.dx .panel:has(#instruksi) input[type="radio"],
+body.dx .panel:has(#instruksi) input[type="checkbox"] {
+  accent-color: var(--aksen);
+  border-color: var(--garis-kuat);
+}
+body.dx .panel:has(#instruksi) input[type="radio"]:checked,
+body.dx .panel:has(#instruksi) input[type="checkbox"]:checked {
+  border-color: var(--aksen);
+}
+
+body.dx .panel:has(#instruksi) #instruksi,
+body.dx .panel:has(#instruksi) .instruksi {
+  background-color: var(--kartu-2);
+  color: var(--redup);
+  border: 1px solid var(--garis);
+}
+body.dx .panel:has(#instruksi) #instruksi[data-nada="ok"],
+body.dx .panel:has(#instruksi) .instruksi[data-nada="ok"] {
+  background-color: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-garis);
+}
+body.dx .panel:has(#instruksi) #instruksi[data-nada="warn"],
+body.dx .panel:has(#instruksi) .instruksi[data-nada="warn"] {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-garis);
+}
+body.dx .panel:has(#instruksi) #instruksi[data-nada="err"],
+body.dx .panel:has(#instruksi) .instruksi[data-nada="err"] {
+  background-color: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad-garis);
+}
+body.dx .panel:has(#instruksi) .msg {
+  background-color: var(--info-bg);
+  color: var(--info);
+  border-color: var(--info-garis);
+}
+body.dx .panel:has(#instruksi) .msg.ok {
+  background-color: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-garis);
+}
+body.dx .panel:has(#instruksi) .msg.err {
+  background-color: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad-garis);
+}
+body.dx .panel:has(#instruksi) .msg.warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-garis);
+}
+
+body.dx .panel:has(#instruksi) :is(button, .button, .btn):not(.fx-btn) {
+  background-color: transparent;
+  color: var(--teks);
+  border-color: var(--garis-kuat);
+  box-shadow: none;
+}
+body.dx .panel:has(#instruksi) :is(button, .button, .btn):not(.fx-btn):hover:not(:disabled) {
+  background-color: var(--hover);
+}
+body.dx .panel:has(#instruksi) :is(button, .button, .btn):disabled {
+  opacity: 0.55;
+}
+
+
+body.dx .panel .info {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--teks);
+}
+
+body.dx .panel .info dt,
+body.dx .panel .info dd {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.dx .panel .info dt {
+  color: var(--redup);
+  font-weight: 400;
+}
+
+body.dx .panel .info dd {
+  color: var(--teks);
+  font-weight: 600;
+}
